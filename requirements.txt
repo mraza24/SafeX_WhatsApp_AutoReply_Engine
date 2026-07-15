@@ -1,0 +1,17 @@
+pandas>=2.0.0
+numpy>=1.24.0
+spacy>=3.7.0
+pydantic>=2.0.0
+scikit-learn>=1.3.0
+pytest>=7.4.0
+matplotlib>=3.7.0
+jupyter>=1.0.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+httpx>=0.26.0
+
+# After installing requirements, download the spaCy English model:
+#   python -m spacy download en_core_web_sm
+#
+# The engine still runs without this model (falls back to a lightweight
+# regex tokenizer), but lemmatization quality is better with it installed.

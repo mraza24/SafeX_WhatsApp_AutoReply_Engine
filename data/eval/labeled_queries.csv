@@ -1,0 +1,27 @@
+query,expected_faq_id
+Tell me about SafeX Solutions,FAQ_001
+How many weeks is the internship?,FAQ_002
+Do interns get paid a salary?,FAQ_003
+Is there a certificate at the end of the program?,FAQ_004
+Do I need to pay any registration fee?,FAQ_005
+How are we split into teams?,FAQ_006
+What projects will I be building?,FAQ_007
+How do I get in touch with support?,FAQ_008
+What time is support available?,FAQ_009
+What should I submit weekly?,FAQ_010
+What if I turn in my work late?,FAQ_011
+Do interns get assigned a mentor?,FAQ_012
+Can this internship lead to a job?,FAQ_013
+Which technologies will I use in this track?,FAQ_014
+I can't log into my account how do I reset the password?,FAQ_015
+Is this a paid opportunity or just for experience?,FAQ_003
+Will I get some kind of proof of completion?,FAQ_004
+How much does it cost to join?,FAQ_005
+Who do I message on WhatsApp for help?,FAQ_008
+Is there someone guiding us during the project?,FAQ_012
+What Python libraries are expected for this track?,FAQ_014
+What's the total duration of this program in weeks?,FAQ_002
+What's the weather today?,NONE
+Can you tell me a joke?,NONE
+What is the capital of France?,NONE
+asdkj random gibberish message xyz,NONE
