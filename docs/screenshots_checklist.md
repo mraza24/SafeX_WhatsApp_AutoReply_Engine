@@ -1,103 +1,102 @@
-# Screenshot Guide — SafeX Automated Reply Engine
+# Screenshot Guide (Final) — SafeX Automated Reply Engine
 
-13 screenshots, in the order you should capture them. Do #1–#12 now; #13 only after the GitHub push (Step 5).
+14 screenshots. The repository is now live at **https://github.com/mraza24/SafeX_WhatsApp_AutoReply_Engine**, so the GitHub-dependent shots (13–14) can be captured any time from here.
 
 **General rules for every screenshot:**
-- Use a clean OS theme (no stray desktop clutter, no unrelated taskbar notifications).
-- Increase terminal/editor font size before capturing (14–16pt) — screenshots get shrunk when embedded in docs/slides, and small text becomes unreadable.
-- Save everything as `.png` directly into `docs/screenshots/` using the exact filename given.
+- Clean OS theme, no stray desktop clutter or notifications.
+- Increase terminal/editor/browser font size before capturing (14–16pt) — screenshots shrink when embedded elsewhere.
+- Save as `.png` into `docs/screenshots/` using the exact filename given.
 
 ---
 
-### 01 — `01_Project_Folder_Structure.png`
-- **Open:** VS Code (or your file explorer) at the project root, with the Explorer sidebar fully expanded down through `src/reply_engine/`, `api/`, `demo/`, `tests/`, `docs/`, `notebooks/`, `data/`.
-- **Show:** the complete folder tree — this is the first proof of a modular, well-organized project.
-- **Window size:** full screen / maximized editor window.
-- **Terminal visible:** No — keep the integrated terminal panel closed for a clean sidebar shot.
+### Local Project
 
-### 02 — `02_Dependency_Install.png`
-- **Open:** terminal, project root, venv activated.
-- **Run:** `pip install -r requirements.txt`
-- **Show:** the command and its final lines completing without errors (`Successfully installed ...` or a clean no-op if already installed).
-- **Window size:** standard terminal window (roughly 1280×720 or your terminal's default maximized size).
-- **Terminal visible:** Yes — this screenshot *is* the terminal.
+**01 — `01_Project_Folder_Structure.png`**
+- Open: VS Code, Explorer fully expanded through `src/reply_engine/`, `api/`, `demo/`, `tests/`, `docs/`, `notebooks/`, `data/`.
+- Show: the complete folder tree.
+- Window: maximized. Terminal visible: No.
 
-### 03 — `03_CLI_Demo_Interactive.png`
-- **Open:** terminal, project root.
-- **Run:** `python demo/cli_demo.py`
-- **Show:** all three sample exchanges in view at once:
-  1. `What is SafeX Solutions?` → keyword match, confidence 1.00
-  2. `How are we split into teams?` → falls through to TF-IDF, confidence ≈0.29
-  3. `asdkj random gibberish message xyz` → fallback response
-- **Window size:** maximize the terminal so all three exchanges fit without scrolling.
-- **Terminal visible:** Yes.
+**02 — `02_Dependency_Install.png`**
+- Open: terminal, venv activated. Run `pip install -r requirements.txt`.
+- Show: command completing cleanly.
+- Window: standard terminal. Terminal visible: Yes.
 
-### 04 — `04_Sample_IO_Demo.png`
-- **Open:** terminal, project root.
-- **Run:** `python demo/sample_io_demo.py`
-- **Show:** the full batch of 8 input/output pairs (may need two screenshots if it doesn't fit one screen — that's fine, name the second `04b_Sample_IO_Demo.png`).
-- **Window size:** maximized terminal.
-- **Terminal visible:** Yes.
+### CLI
 
-### 05 — `05_Test_Results.png`
-- **Open:** terminal, project root.
-- **Run:** `pytest tests/ -v`
-- **Show:** the full scroll of test names (all `PASSED`) ending in the summary line `36 passed`.
-- **Window size:** maximized terminal so the full run fits, or capture just the bottom half with the summary clearly visible.
-- **Terminal visible:** Yes.
+**03 — `03_CLI_Demo_Interactive.png`**
+- Run `python demo/cli_demo.py`; ask `What is SafeX Solutions?`, `How are we split into teams?`, `asdkj random gibberish message xyz`.
+- Show: all three exchanges (keyword match, TF-IDF fallthrough, fallback) in one view.
+- Window: maximized terminal. Terminal visible: Yes.
 
-### 06 — `06_Evaluation_Notebook_Sweep.png`
-- **Open:** `notebooks/02_evaluation.ipynb` in Jupyter or VS Code's notebook viewer, scrolled to **Section 5 — Confidence Threshold Sweep**, showing the `compare_matchers(...)` output table.
-- **Show:** the full metrics table (matcher_name, threshold, accuracy, precision, recall, f1 columns all visible).
-- **Window size:** maximized notebook window.
-- **Terminal visible:** No.
+**04 — `04_Sample_IO_Demo.png`**
+- Run `python demo/sample_io_demo.py`.
+- Show: all 8 input/output pairs (split into `04b_...` if it doesn't fit one screen).
+- Window: maximized terminal. Terminal visible: Yes.
 
-### 07 — `07_Evaluation_Notebook_Chart.png`
-- **Open:** same notebook, scrolled to **Section 6 — Accuracy & F1 vs. Threshold (Chart)**.
-- **Show:** the two-panel matplotlib chart with the "chosen default (0.25)" reference line visible on both panels.
-- **Window size:** maximized notebook window.
-- **Terminal visible:** No.
+### Tests
 
-### 08 — `08_FastAPI_Swagger_Overview.png`
-- **Open:** terminal running `uvicorn api.main:app --reload`, then browser at `http://127.0.0.1:8000/docs`.
-- **Show:** the collapsed Swagger UI endpoint list — API title/description at top, and `GET /`, `GET /health`, `GET /faq-count`, `POST /chat` all visible.
-- **Window size:** maximized browser window.
-- **Terminal visible:** No (browser-only shot; optionally take a bonus split-screen variant with the uvicorn terminal log visible alongside, but not required).
+**05 — `05_Test_Results.png`**
+- Run `pytest tests/ -v`.
+- Show: full pass list ending in `36 passed`.
+- Window: maximized terminal. Terminal visible: Yes.
 
-### 09 — `09_Swagger_Chat_Success.png`
-- **Open:** same Swagger UI, `POST /chat` expanded and "Try it out" clicked.
-- **Show:** the request body `{"message": "What is SafeX Solutions?"}` and the resulting `200` response with `"matched": true`, `"matched_faq_id": "FAQ_001"`.
-- **Window size:** maximized browser window.
-- **Terminal visible:** No.
+### Notebook
 
-### 10 — `10_Swagger_Chat_Fallback.png`
-- **Open:** same endpoint, request body `{"message": "asdkj random gibberish message xyz"}`.
-- **Show:** the `200` response with `"matched": false` and the polite fallback reply text.
-- **Window size:** maximized browser window.
-- **Terminal visible:** No.
+**06 — `06_Evaluation_Notebook_Sweep.png`**
+- Open `notebooks/02_evaluation.ipynb`, scroll to the threshold-sweep table (Section 5).
+- Show: full metrics table (matcher_name, threshold, accuracy, precision, recall, f1).
+- Window: maximized. Terminal visible: No.
 
-### 11 — `11_Swagger_Validation_Error.png`
-- **Open:** same endpoint, request body `{"message": ""}`.
-- **Show:** the `422` response with `{"error": "validation_error", "detail": [...]}`.
-- **Window size:** maximized browser window.
-- **Terminal visible:** No.
+**07 — `07_Evaluation_Notebook_Chart.png`**
+- Same notebook, Section 6 — accuracy/F1 vs. threshold chart.
+- Show: both panels, with the "chosen default (0.25)" reference line visible.
+- Window: maximized. Terminal visible: No.
 
-### 12 — `12_Query_Logs_CSV.png`
-- **Open:** `data/logs/query_logs.csv` in Excel, VS Code, or any spreadsheet viewer (capture **after** #03/#04/#09–#11 so the file has a realistic mix of rows).
-- **Show:** the column headers (`timestamp, message, matched_faq_id, matcher_used, confidence, response, fallback`) and several logged rows, including at least one `fallback = True` row.
-- **Window size:** maximized.
-- **Terminal visible:** No.
+### Swagger / API
 
-### 13 — `13_GitHub_Repository.png` *(capture after Step 5 — GitHub Push)*
-- **Open:** your repository's GitHub page in a browser, e.g. `https://github.com/<you>/SafeX_WhatsApp_FAQ_KnowledgeBase`.
-- **Show:** the rendered README (badges + title visible at top) and the file/folder listing below it.
-- **Window size:** maximized browser window.
-- **Terminal visible:** No.
+**08 — `08_FastAPI_Swagger_Overview.png`**
+- `uvicorn api.main:app --reload`, then browser → `http://127.0.0.1:8000/docs`.
+- Show: collapsed endpoint list — `/`, `/health`, `/faq-count`, `/chat`.
+- Window: maximized browser. Terminal visible: No.
+
+**09 — `09_Swagger_Chat_Success.png`**
+- `POST /chat` → Try it out → `{"message": "What is SafeX Solutions?"}` → Execute.
+- Show: 200 response, `"matched": true`, `"matched_faq_id": "FAQ_001"`.
+- Window: maximized browser. Terminal visible: No.
+
+**10 — `10_Swagger_Chat_Fallback.png`**
+- `POST /chat` → `{"message": "asdkj random gibberish message xyz"}`.
+- Show: 200 response, `"matched": false`.
+- Window: maximized browser. Terminal visible: No.
+
+**11 — `11_Swagger_Validation_Error.png`**
+- `POST /chat` → `{"message": ""}`.
+- Show: 422 response, `{"error": "validation_error", ...}`.
+- Window: maximized browser. Terminal visible: No.
+
+### Logging
+
+**12 — `12_Query_Logs_CSV.png`**
+- Open `data/logs/query_logs.csv` (capture *after* #03/#04/#09–#11 so it has real rows).
+- Show: headers + logged rows, including at least one `fallback=True`.
+- Window: maximized. Terminal visible: No.
+
+### GitHub (repository is live — capture any time now)
+
+**13 — `13_GitHub_Repository_Root.png`**
+- Open `https://github.com/mraza24/SafeX_WhatsApp_AutoReply_Engine` in a browser.
+- Show: the repo header (name, public badge, description if set), the file/folder listing, and the top of the rendered README (title + badges).
+- Window: maximized browser. Terminal visible: No.
+
+**14 — `14_GitHub_README_Architecture.png`**
+- On the same repo page, scroll the README down to the **Architecture** section.
+- Show: the rendered Mermaid flowchart diagram — proves GitHub renders your documentation correctly, not just that it exists.
+- Window: maximized browser. Terminal visible: No.
 
 ---
 
-## Suggested capture order (matches the numbering)
+## Suggested capture order
 
-Run things in this sequence so each screenshot's prerequisites are already satisfied:
+1. `01` → 2. `02` → 3. `03`, `04` (seeds the query log) → 4. `05` → 5. `06`, `07` → 6. `08`–`11` (uvicorn running) → 7. `12` (now has real rows) → 8. `13`, `14` (GitHub, live now).
 
-1. `01` (folder structure) → 2. `02` (install) → 3. `03`, `04` (CLI demos, this also seeds the query log) → 4. `05` (pytest) → 5. `06`, `07` (notebook) → 6. `08`–`11` (Swagger, while uvicorn is running) → 7. `12` (query log, now has rows from steps 3/4/9/10) → 8. `13` (after the GitHub push, later).
+All 14 can be captured in a single session today — nothing is blocked anymore.
